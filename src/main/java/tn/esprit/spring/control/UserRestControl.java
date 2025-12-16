@@ -12,8 +12,11 @@ import tn.esprit.spring.services.IUserService;
 @RequestMapping("/user")   // OK
 public class UserRestControl {
 
-    @Autowired 
-    IUserService userService;
+    private final IUserService userService;
+
+    public UserRestControl(IUserService userService) {
+        this.userService = userService;
+    }
 
     // GET : /user/retrieve-all-users
     @GetMapping("/retrieve-all-users")
